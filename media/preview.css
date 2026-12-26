@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light dark;
+  --surface: var(--vscode-editor-background);
+  --chrome: var(--vscode-sideBar-background, var(--surface));
+  --rule: var(--vscode-panel-border, var(--vscode-widget-border, transparent));
+  --fg: var(--vscode-editor-foreground);
+  --muted: var(--vscode-descriptionForeground, var(--fg));
+  --focus: var(--vscode-focusBorder);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; padding: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--surface); color: var(--fg);
+  font: 13px/1.45 var(--vscode-font-family, system-ui, sans-serif);
+}
+header, footer {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center;
+  padding: 6px 10px; background: var(--chrome);
+}
+header { border-bottom: 1px solid var(--rule); }
+footer { min-height: 30px; border-top: 1px solid var(--rule); color: var(--muted); overflow-wrap: anywhere; }
+.group { display: flex; gap: 4px; align-items: center; }
+.quality { margin-inline-start: auto; }
+button {
+  cursor: pointer; color: var(--fg); background: transparent; font: inherit;
+  border: 1px solid transparent; border-radius: 4px; min-width: 30px; min-height: 28px; padding: 3px 7px;
+}
+button:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground, var(--surface)); }
+button[aria-pressed="true"] { background: var(--vscode-toolbar-activeBackground, var(--surface)); border-color: var(--rule); }
+button:disabled { cursor: default; color: var(--vscode-disabledForeground, var(--muted)); }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+#zoom { font-variant-numeric: tabular-nums; min-width: 4ch; text-align: center; color: var(--muted); }
+#viewport { overflow: auto; position: relative; min-width: 0; min-height: 0; overscroll-behavior: contain; }
+#viewport:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+#frame { display: grid; place-items: center; min-width: 100%; min-height: 100%; }
+#frame img { display: block; max-width: none; max-height: none; user-select: none; -webkit-user-drag: none; }
+#viewport.pannable #frame { cursor: grab; }
+#viewport.dragging #frame { cursor: grabbing; }
+#summary { min-width: 0; }
+#status[data-error] { color: var(--vscode-errorForeground, var(--fg)); }

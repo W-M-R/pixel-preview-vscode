@@ -1,0 +1,58 @@
+{
+  "name": "pixel-preview",
+  "displayName": "Pixel Preview",
+  "publisher": "localtools",
+  "description": "Fast, read-only RAW and image previews for local and Remote SSH workspaces.",
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "repository": { "type": "git", "url": "https://github.com/W-M-R/pixel-preview-vscode.git" },
+  "homepage": "https://github.com/W-M-R/pixel-preview-vscode#readme",
+  "bugs": { "url": "https://github.com/W-M-R/pixel-preview-vscode/issues" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "extensionKind": ["workspace"],
+  "main": "./extension.js",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": false },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "pixelPreview.image",
+        "displayName": "Pixel Preview",
+        "priority": "default",
+        "selector": [
+          { "filenamePattern": "*.[dD][nN][gG]" }, { "filenamePattern": "*.[aA][rR][wW]" },
+          { "filenamePattern": "*.[cC][rR][23]" }, { "filenamePattern": "*.[cC][rR][wW]" },
+          { "filenamePattern": "*.[nN][eE][fF]" }, { "filenamePattern": "*.[nN][rR][wW]" },
+          { "filenamePattern": "*.[rR][aA][fF]" }, { "filenamePattern": "*.[rR][aA][wW]" },
+          { "filenamePattern": "*.[oO][rR][fF]" }, { "filenamePattern": "*.[rR][wW]2" },
+          { "filenamePattern": "*.[pP][eE][fF]" }, { "filenamePattern": "*.[sS][rR][wW]" },
+          { "filenamePattern": "*.[sS][rR][2fF]" }, { "filenamePattern": "*.[rR][wW][lL]" },
+          { "filenamePattern": "*.[aA][nN][gG]" }, { "filenamePattern": "*.[eE][rR][fF]" },
+          { "filenamePattern": "*.[mM][oO][sS]" }, { "filenamePattern": "*.[mM][rR][wW]" },
+          { "filenamePattern": "*.[xX]3[fF]" }, { "filenamePattern": "*.3[fF][rR]" },
+          { "filenamePattern": "*.[iI][iI][qQ]" },
+          { "filenamePattern": "*.[hH][eE][iI][cfCF]" }, { "filenamePattern": "*.[hH][iI][fF]" },
+          { "filenamePattern": "*.[aA][vV][iI][fF]" }, { "filenamePattern": "*.[tT][iI][fF]" },
+          { "filenamePattern": "*.[tT][iI][fF][fF]" }, { "filenamePattern": "*.[jJ][xX][lL]" },
+          { "filenamePattern": "*.[jJ][pP]2" }, { "filenamePattern": "*.[jJ]2[kK]" },
+          { "filenamePattern": "*.[pP][sS][dD]" }, { "filenamePattern": "*.[tT][gG][aA]" },
+          { "filenamePattern": "*.[iI][cC][oO]" }, { "filenamePattern": "*.[dD][dD][sS]" },
+          { "filenamePattern": "*.[pP][bBgGpP][mM]" }, { "filenamePattern": "*.[pP][nN][mM]" },
+          { "filenamePattern": "*.[iI][cC][nN][sS]" }, { "filenamePattern": "*.[qQ][oO][iI]" }
+        ]
+      },
+      {
+        "viewType": "pixelPreview.commonImage",
+        "displayName": "Pixel Preview",
+        "priority": "option",
+        "selector": [
+          { "filenamePattern": "*.[jJ][pP][gG]" }, { "filenamePattern": "*.[jJ][pP][eE][gG]" },
+          { "filenamePattern": "*.[pP][nN][gG]" }, { "filenamePattern": "*.[wW][eE][bB][pP]" },
+          { "filenamePattern": "*.[bB][mM][pP]" }, { "filenamePattern": "*.[gG][iI][fF]" },
+          { "filenamePattern": "*.[sS][vV][gG]" }
+        ]
+      }
+    ]
+  }
+}

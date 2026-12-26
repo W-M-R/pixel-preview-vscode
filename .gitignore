@@ -1,0 +1,3 @@
+*.vsix
+.venv/
+__pycache__/
